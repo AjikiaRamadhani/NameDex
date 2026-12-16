@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum RarityTier {
+  COMMON
+  UNCOMMON
+  RARE
+  EPIC
+  LEGENDARY
+}
+
+model NameToken {
+  id              Int      @id @default(autoincrement())
+  word            String   @unique
+  occurrenceCount Int      @default(0)
+  maleCount       Int      @default(0)
+  femaleCount     Int      @default(0)
+  updatedAt       DateTime @updatedAt
+
+  @@index([word])
+}
+
+model ScanLog {
+  id                 String     @id @default(cuid())
+  dexNumber          Int        @default(autoincrement())
+  slug               String     @unique
+  fullNameNormalized String     @unique
+  displayName        String
+  rarityScore        Float
+  rarityTier         RarityTier
+  wordStatsJson      Json
+  aiAnalysisJson     Json
+  isPublic           Boolean    @default(false)
+  scanCount          Int        @default(1)
+  createdAt          DateTime   @default(now())
+
+  @@index([rarityScore(sort: Desc)])
+  @@index([isPublic])
+  @@index([slug])
+}

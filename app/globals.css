@@ -1,26 +1,153 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colors - Stitch 8-Bit RPG Design System */
+  --color-primary: #FFCD75;
+  --color-on-primary: #1A1C2C;
+  --color-bevel-gold: #B5893A;
+  --color-secondary: #38B764;
+  --color-on-secondary: #1A1C2C;
+  --color-bevel-emerald: #237A40;
+
+  --color-surface: #1A1C2C;
+  --color-on-surface: #F4F4F4;
+  --color-surface-card: #29366F;
+  --color-on-surface-card: #F4F4F4;
+  --color-surface-charcoal: #222034;
+  --color-on-surface-charcoal: #F4F4F4;
+  --color-surface-muted: #CBD5E1;
+
+  --color-border-pixel: #F4F4F4;
+  --color-border-legendary: #FFCD75;
+  --color-pixel-shadow: #090A14;
+
+  --color-rarity-common: #94A3B8;
+  --color-on-rarity-common: #1A1C2C;
+  --color-rarity-uncommon: #38B764;
+  --color-on-rarity-uncommon: #1A1C2C;
+  --color-rarity-rare: #3B5DC9;
+  --color-on-rarity-rare: #F4F4F4;
+  --color-rarity-epic: #B13E53;
+  --color-on-rarity-epic: #F4F4F4;
+  --color-rarity-legendary: #FFCD75;
+  --color-on-rarity-legendary: #1A1C2C;
+
+  /* Typography */
+  --font-display: var(--font-press-start), monospace;
+  --font-headline: var(--font-press-start), monospace;
+  --font-label: var(--font-press-start), monospace;
+  --font-body: var(--font-jetbrains-mono), monospace;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  /* Strictly 0px Border Radius */
+  --radius-none: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-full: 0px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Base 8-Bit Canvas */
+html,
+body {
+  background-color: #1A1C2C;
+  color: #F4F4F4;
+  font-family: var(--font-jetbrains-mono), monospace;
+  border-radius: 0px;
+}
+
+.pixel-grid-bg {
+  background-color: #1A1C2C;
+}
+
+.pixel-grid-drift {
+  background-image:
+    linear-gradient(to right, rgba(244, 244, 244, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 244, 244, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  animation: gridDrift 8s linear infinite;
+}
+
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(9, 10, 20, 0.28) 3px,
+    rgba(9, 10, 20, 0.28) 4px
+  );
+}
+
+.holo-card-bg {
+  background-color: #222034;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 205, 117, 0.06) 0px,
+    rgba(255, 205, 117, 0.06) 8px,
+    rgba(59, 93, 201, 0.08) 8px,
+    rgba(59, 93, 201, 0.08) 16px,
+    rgba(56, 183, 100, 0.05) 16px,
+    rgba(56, 183, 100, 0.05) 24px
+  );
+}
+
+.pixel-float-slow {
+  animation: pixelFloat 6s steps(6, end) infinite;
+}
+
+.pixel-float-med {
+  animation: pixelFloat 4.5s steps(5, end) infinite reverse;
+}
+
+.pixel-twinkle {
+  animation: pixelTwinkle 2.4s steps(3, end) infinite;
+}
+
+@keyframes gridDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(24px, 24px, 0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes pixelFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+    opacity: 0.7;
+  }
+}
+
+@keyframes pixelTwinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-grid-drift,
+  .pixel-float-slow,
+  .pixel-float-med,
+  .pixel-twinkle {
+    animation: none;
+  }
 }
