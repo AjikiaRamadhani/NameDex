@@ -45,16 +45,16 @@ export function Footer() {
 
           <div className="flex flex-col items-start gap-gutter-sm">
             <h2 className="mb-gutter-xs font-label text-label-sm uppercase text-secondary">
-              Untuk developer
+              Siap mulai?
             </h2>
             <p className="font-body text-body-sm leading-relaxed text-surface-muted">
-              Integrasikan data NameDex lewat dokumentasi API.
+              Masukkan namamu dan temukan kisah di balik setiap katanya.
             </p>
             <Link
-              href="/api-docs"
+              href="/"
               className="mt-gutter-xs inline-flex items-center gap-gutter-sm border-2 border-border-pixel bg-surface-card px-gutter-sm py-gutter-xs font-label text-[9px] uppercase text-on-surface-card shadow-[3px_3px_0px_#090A14] hover:bg-rarity-rare focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              Buka API Docs <span aria-hidden="true">-&gt;</span>
+              Scan Nama <span aria-hidden="true">-&gt;</span>
             </Link>
           </div>
         </div>

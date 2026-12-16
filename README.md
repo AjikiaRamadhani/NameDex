@@ -89,8 +89,8 @@ Buka [http://localhost:3000](http://localhost:3000).
 | `/codex` | Panduan rarity tier |
 | `/leaderboard` | Hasil scan publik |
 | `/about` | Penjelasan aplikasi |
-| `/api-docs` | Dokumentasi Swagger |
-| `/api/openapi.json` | Spesifikasi OpenAPI |
+| `/api-docs` | Dokumentasi Swagger (development saja) |
+| `/api/openapi.json` | Spesifikasi OpenAPI (development saja) |
 | `/api/health` | Status aplikasi dan database |
 | `/api/scan` | Membuat atau mengambil hasil scan |
 | `/api/scan/[slug]` | Mengambil hasil scan berdasarkan slug |
@@ -110,3 +110,5 @@ scripts/seed_names.py Pembersihan dan impor dataset
 ## Catatan data
 
 Skor rarity merupakan estimasi statistik berdasarkan dataset yang tersedia, bukan ukuran nilai atau kualitas seseorang. Analisis etimologi dan filosofi dihasilkan oleh AI dan dapat keliru; gunakan sebagai eksplorasi, bukan rujukan akademik.
+
+Dokumentasi Swagger dan spesifikasi OpenAPI hanya tersedia saat menjalankan aplikasi dalam mode development. Endpoint aplikasi seperti scan dan leaderboard tetap aktif sesuai kebutuhan fitur NameDex.
