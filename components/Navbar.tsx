@@ -15,8 +15,8 @@ function NavLinksInner() {
 
   const tabClass = (active: boolean) =>
     active
-      ? "bg-primary text-on-primary border-4 border-border-pixel px-gutter-md py-gutter-xs font-label text-label-sm uppercase shadow-[4px_4px_0px_#090A14]"
-      : "bg-surface-card text-on-surface-card border-4 border-border-pixel px-gutter-md py-gutter-xs font-label text-label-sm uppercase shadow-[4px_4px_0px_#090A14] hover:bg-rarity-rare active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#090A14]";
+      ? "bg-primary text-on-primary border-2 border-border-pixel px-gutter-sm py-gutter-xs font-label text-[9px] uppercase shadow-[3px_3px_0px_#090A14]"
+      : "bg-surface-card text-on-surface-card border-2 border-border-pixel px-gutter-sm py-gutter-xs font-label text-[9px] uppercase shadow-[3px_3px_0px_#090A14] hover:bg-rarity-rare active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#090A14]";
 
   return (
     <>
@@ -34,7 +34,7 @@ function NavLinksInner() {
 
       <Link
         href="/about"
-        className={`shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm border-4 border-border-pixel px-gutter-sm sm:px-gutter-md py-gutter-sm font-label text-label-sm uppercase shadow-[4px_4px_0px_#090A14] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#090A14] ${
+        className={`shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-gutter-sm border-2 border-border-pixel px-gutter-sm py-gutter-xs font-label text-[9px] uppercase shadow-[3px_3px_0px_#090A14] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#090A14] ${
           isAbout
             ? "bg-primary text-on-primary"
             : "bg-surface-card text-on-surface-card hover:bg-rarity-rare"
@@ -89,19 +89,17 @@ function MobileNavInner() {
 export function Navbar() {
   return (
     <header className="w-full border-b-4 border-border-pixel bg-surface-charcoal sticky top-0 z-30">
-      <div className="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div className="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-sm">
         <Link
           href="/"
-          className="flex items-center gap-gutter-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="flex items-center gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          <PixelBookIcon className="w-9 h-9 shrink-0 text-primary" />
+          <PixelBookIcon className="w-8 h-8 shrink-0 text-primary" />
           <div className="flex flex-col gap-gutter-xs">
             <span className="font-headline text-headline-md text-primary tracking-wider">
               NameDex
             </span>
-            <span className="hidden sm:inline font-body text-body-sm text-surface-muted">
-              NUSANTARA NAME SCANNER v1.0
-            </span>
+        
           </div>
         </Link>
 

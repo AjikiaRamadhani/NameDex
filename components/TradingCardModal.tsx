@@ -32,7 +32,7 @@ export function TradingCardModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-gutter-md sm:p-gutter-xl bg-pixel-shadow/80 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-gutter-sm sm:p-gutter-md bg-pixel-shadow/80 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label="9:16 Trading Card Modal"
@@ -40,7 +40,7 @@ export function TradingCardModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-sm bg-surface-charcoal border-4 border-border-legendary p-gutter-lg shadow-[8px_8px_0px_#090A14] flex flex-col items-center gap-gutter-md my-auto">
+      <div className="w-full max-w-sm max-h-[calc(100dvh-16px)] sm:max-h-[calc(100dvh-32px)] overflow-y-auto bg-surface-charcoal border-4 border-border-legendary p-gutter-md sm:p-gutter-lg shadow-[8px_8px_0px_#090A14] flex flex-col items-center gap-gutter-md my-auto">
         <div className="w-full flex items-center justify-between border-b-4 border-surface-card pb-gutter-sm">
           <span className="font-label text-label-sm text-primary uppercase">
             9:16 SHARE CARD
